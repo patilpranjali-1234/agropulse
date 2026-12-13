@@ -1,0 +1,37 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+.venv/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment variables & secrets (keep example files tracked)
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+!backend/.env.example
+
+# SQLite databases & Flask instance folder
+instance/
+backend/instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+node_modules/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

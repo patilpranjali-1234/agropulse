@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGROPULSE — Overview Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest': '#14532D',
+        'fresh-green': '#22C55E',
+        'canvas-bg': '#F8FAF7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F8EE',
+        'on-success-container': '#14532D',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'info': '#006398',
+        'on-info': '#FFFFFF',
+        'info-container': '#E7F2FF',
+        'on-info-container': '#003351',
+        'light-primary': '#14532D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F4EA',
+        'light-on-primary-container': '#00210D',
+        'light-secondary': '#22C55E',
+        'light-on-secondary': '#002109',
+        'light-secondary-container': '#DCFCE7',
+        'light-on-secondary-container': '#003915',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C19',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#EFF2EB',
+        'light-on-surface-variant': '#5C5F5B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF7',
+        'light-surface-container': '#EFF2EB',
+        'light-surface-container-high': '#E1E3DD',
+        'light-outline': '#757873',
+        'light-outline-variant': '#E1E3DD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #EFF2EB 25%, #E1E3DD 50%, #EFF2EB 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-on-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tracking-tight">AGROPULSE</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Smart Irrigation. Smarter Agriculture.</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Dashboard sections">
+          <a href="/" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="/crops" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="leaf" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Crop Management</span>
+          </a>
+          <a href="/irrigation" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Irrigation Control</span>
+          </a>
+          <a href="/water" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="droplets" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Water Management</span>
+          </a>
+          <a href="/analytics" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics &amp; Reports</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile & Hardware Node Summary -->
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <i data-lucide="cpu" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+            <span id="sidebar-device-name" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">AGROPULSE_ESP32_01</span>
+          </div>
+          <span id="sidebar-device-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Simulated</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">AR</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Arjun Rao</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lead Agronomist</span>
+            </div>
+          </div>
+          <i data-lucide="chevrons-up-down" class="w-4 h-4 text-light-on-surface-variant shrink-0" aria-hidden="true"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Overview</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <!-- Farm Label -->
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface">
+            <i data-lucide="map-pin" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+            <span id="farm-header-name" data-design-text-token="label-md" class="font-label text-label-md">AGROPULSE Farm</span>
+          </div>
+
+          <!-- Data Mode / IoT Status Indicator -->
+          <div id="topbar-iot-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container">
+            <span data-badge-dot class="w-2 h-2 rounded-full bg-info" aria-hidden="true"></span>
+            <span data-badge-text data-design-text-token="label-md" class="font-label text-label-md">Simulation Mode</span>
+          </div>
+
+          <!-- Notification Icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+            </span>
+          </button>
+
+          <!-- Topbar User Profile Avatar -->
+          <button type="button" aria-label="User profile menu" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:opacity-95 transition-opacity duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">AR</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 w-full max-w-[1440px] mx-auto p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Alert / Stale Telemetry Notice Banner -->
+        <div id="overview-alert-banner" role="alert" hidden class="bg-warning-container border border-warning rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md text-on-warning-container">
+          <div class="flex items-center gap-gutter-sm">
+            <i id="overview-alert-icon" data-lucide="alert-triangle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <div class="flex flex-col">
+              <span id="overview-alert-title" data-design-text-token="title-sm" class="font-title text-title-sm">API Notice</span>
+              <span id="overview-alert-msg" data-design-text-token="body-sm" class="font-body text-body-sm">Notice message.</span>
+            </div>
+          </div>
+          <button type="button" onclick="this.parentElement.hidden = true" aria-label="Dismiss notice" class="text-current">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- ESP32 Disconnected / Live Error Banner -->
+        <div id="offline-banner" role="alert" hidden class="bg-warning-container border border-warning rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="wifi-off" class="w-5 h-5 text-on-warning-container shrink-0" aria-hidden="true"></i>
+            <div class="flex flex-col">
+              <span id="offline-banner-title" data-design-text-token="title-sm" class="font-title text-title-sm text-on-warning-container">ESP32 Controller Disconnected</span>
+              <span id="offline-banner-msg" data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">ESP32 is disconnected from Blynk Cloud. Missing readings remain unavailable.</span>
+            </div>
+          </div>
+          <a href="/settings#blynk-integration" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Check Blynk Settings</span>
+          </a>
+        </div>
+
+        <!-- Welcome Section -->
+        <section aria-labelledby="welcome-heading" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="welcome-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Two-Zone Overview
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Real-time monitoring of Zone 1, Zone 2, shared water reservoir, and rain protection status.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Current Date -->
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface border border-light-outline-variant">
+              <i data-lucide="calendar" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+              <span id="current-date-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">—</span>
+            </div>
+
+            <!-- Last Refresh Timestamp -->
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface border border-light-outline-variant">
+              <i data-lucide="clock" class="w-4 h-4 text-light-on-surface-variant" aria-hidden="true"></i>
+              <span id="last-refresh-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">Loading...</span>
+            </div>
+
+            <!-- Data Mode & Connection Pill (Controlled in Settings) -->
+            <div id="welcome-live-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container">
+              <span data-badge-dot class="w-2 h-2 rounded-full bg-info" aria-hidden="true"></span>
+              <span data-badge-text data-design-text-token="label-md" class="font-label text-label-md">Simulated Data</span>
+            </div>
+
+            <!-- Refresh Button -->
+            <button id="overview-refresh-btn" type="button" onclick="refreshDashboard()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low shadow-sm">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-light-primary" aria-hidden="true"></i>
+              <span data-btn-label data-design-text-token="label-md" class="font-label text-label-md">Refresh</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sensor Monitoring Cards (4-column responsive grid) -->
+        <section aria-label="Sensor Monitoring">
+          <!-- Two-Zone + Shared Reservoir + Rain Cards -->
+          <div id="sensor-cards-live" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 items-stretch gap-gutter-lg">
+
+            <!-- Card 1: Zone 1 Soil Moisture -->
+            <article id="sensor-card-zone1" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:shadow-md transition-shadow duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Zone 1 Soil Moisture</span>
+                  <p id="card-z1-moisture" data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">—</p>
+                  <span id="card-z1-crop" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Loading crop...</span>
+                </div>
+                <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div id="card-z1-track" class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Zone 1 soil moisture">
+                  <div id="card-z1-progress" class="h-full bg-fresh-green rounded-full" style="width: 0%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="card-z1-range" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Target: —</span>
+                  <span id="card-z1-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-badge-dot class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+                    <span data-badge-text data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Zone 2 Soil Moisture (replaces old temperature card) -->
+            <article id="sensor-card-zone2" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:shadow-md transition-shadow duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Zone 2 Soil Moisture</span>
+                  <p id="card-z2-moisture" data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">—</p>
+                  <span id="card-z2-crop" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Loading crop...</span>
+                </div>
+                <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div id="card-z2-track" class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Zone 2 soil moisture">
+                  <div id="card-z2-progress" class="h-full bg-fresh-green rounded-full" style="width: 0%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="card-z2-range" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Target: —</span>
+                  <span id="card-z2-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-badge-dot class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+                    <span data-badge-text data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Shared Water Tank -->
+            <article id="sensor-card-tank" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:shadow-md transition-shadow duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Shared Water Tank</span>
+                  <p id="card-tank-level" data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">—</p>
+                </div>
+                <div class="w-10 h-10 rounded bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                  <i data-lucide="droplets" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div id="card-tank-track" class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Shared water tank level">
+                  <div id="card-tank-progress" class="h-full bg-info rounded-full" style="width: 0%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="card-tank-litres" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Checking capacity...</span>
+                  <span id="card-tank-badge" data-component-id="badge-info" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-badge-dot class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+                    <span data-badge-text data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Rain Detection -->
+            <article id="sensor-card-rain" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:shadow-md transition-shadow duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Rain Detection</span>
+                  <p id="card-rain-value" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface pt-gutter-xs">—</p>
+                </div>
+                <div class="w-10 h-10 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                  <i data-lucide="cloud-sun" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <span id="card-rain-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Precipitation sensor</span>
+                  <span id="card-rain-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface whitespace-nowrap shrink-0">
+                    <span data-badge-dot class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+                    <span data-badge-text data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Loading Skeleton State (hidden by default) -->
+          <div id="sensor-cards-loading" hidden class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg" aria-label="Loading sensor telemetry">
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex justify-between items-start">
+                <div class="flex flex-col gap-gutter-sm w-28">
+                  <div class="h-3.5 rounded skeleton-shimmer w-24"></div>
+                  <div class="h-8 rounded skeleton-shimmer w-16"></div>
+                </div>
+                <div class="w-10 h-10 rounded skeleton-shimmer"></div>
+              </div>
+              <div class="h-2 rounded-full skeleton-shimmer w-full"></div>
+              <div class="h-4 rounded skeleton-shimmer w-32"></div>
+            </div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex justify-between items-start">
+                <div class="flex flex-col gap-gutter-sm w-28">
+                  <div class="h-3.5 rounded skeleton-shimmer w-24"></div>
+                  <div class="h-8 rounded skeleton-shimmer w-16"></div>
+                </div>
+                <div class="w-10 h-10 rounded skeleton-shimmer"></div>
+              </div>
+              <div class="h-2 rounded-full skeleton-shimmer w-full"></div>
+              <div class="h-4 rounded skeleton-shimmer w-32"></div>
+            </div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex justify-between items-start">
+                <div class="flex flex-col gap-gutter-sm w-28">
+                  <div class="h-3.5 rounded skeleton-shimmer w-24"></div>
+                  <div class="h-8 rounded skeleton-shimmer w-16"></div>
+                </div>
+                <div class="w-10 h-10 rounded skeleton-shimmer"></div>
+              </div>
+              <div class="h-4 rounded skeleton-shimmer w-36"></div>
+            </div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex justify-between items-start">
+                <div class="flex flex-col gap-gutter-sm w-28">
+                  <div class="h-3.5 rounded skeleton-shimmer w-24"></div>
+                  <div class="h-8 rounded skeleton-shimmer w-24"></div>
+                </div>
+                <div class="w-10 h-10 rounded skeleton-shimmer"></div>
+              </div>
+              <div class="h-4 rounded skeleton-shimmer w-36"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Irrigation Status Section -->
+        <section aria-labelledby="irrigation-status-heading">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="power" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <h3 id="irrigation-status-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                      Two-Zone Irrigation Status
+                    </h3>
+                    <!-- Clear Shared Pump Status Indicator -->
+                    <span id="global-pump-status-pill" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface">
+                      <span data-badge-dot class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+                      <span data-badge-text data-design-text-token="label-md" class="font-label text-label-md">Shared Pump: —</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Global shared pump &amp; reservoir monitoring alongside independent Zone 1 and Zone 2 valve/crop telemetry
+                  </p>
+                </div>
+              </div>
+
+              <!-- Read-only Automatic vs Manual Mode Indicator -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Irrigation Mode:</span>
+                <div class="inline-flex items-center p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant" role="group" aria-label="Irrigation mode indicator">
+                  <span id="irr-mode-pill-auto" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant whitespace-nowrap">
+                    <i data-lucide="bot" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">AUTOMATIC</span>
+                  </span>
+                  <span id="irr-mode-pill-manual" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant whitespace-nowrap">
+                    <i data-lucide="hand" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">MANUAL</span>
+                  </span>
+                </div>
+                <span id="irr-mode-unavailable-note" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Unavailable</span>
+              </div>
+            </header>
+
+            <!-- Global System Summary Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">ESP32 Connection</span>
+                <span id="global-esp32-status-val" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">—</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shared Tank Status</span>
+                <span id="global-tank-status-val" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">—</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Rain Detection</span>
+                <span id="global-rain-status-val" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">—</span>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Zone 1 & Zone 2 Status Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <!-- Zone 1 Status Card -->
+              <div id="zone1-status-card" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Zone 1 Status</span>
+                  <span id="z1-status-irrigation" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface">—</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Assigned Crop</span>
+                    <span id="z1-status-crop" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">—</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Soil Moisture</span>
+                    <span id="z1-status-moisture" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Target Range</span>
+                    <span id="z1-status-range" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">—</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Valve 1 Status</span>
+                    <span id="z1-status-valve" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">—</span>
+                  </div>
+                  <div class="col-span-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Last Irrigation</span>
+                    <span id="z1-status-last-run" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Zone 2 Status Card -->
+              <div id="zone2-status-card" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Zone 2 Status</span>
+                  <span id="z2-status-irrigation" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface">—</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Assigned Crop</span>
+                    <span id="z2-status-crop" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">—</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Soil Moisture</span>
+                    <span id="z2-status-moisture" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">—</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Target Range</span>
+                    <span id="z2-status-range" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">—</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Valve 2 Status</span>
+                    <span id="z2-status-valve" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">—</span>
+                  </div>
+                  <div class="col-span-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Last Irrigation</span>
+                    <span id="z2-status-last-run" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <i data-lucide="shield-check" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Monitoring-only view. Configure zone thresholds in <a href="/crops" class="text-light-primary hover:underline">Crop Management</a>.</span>
+              </div>
+              <a href="/irrigation" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-opacity duration-state-change shadow-sm">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">View Irrigation Controls</span>
+              </a>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Charts Row: Soil Moisture History (7 cols) & Water Consumption (5 cols) -->
+        <section aria-label="Telemetry Analytics" class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
+
+          <!-- Soil Moisture History Line Chart -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Soil Moisture History</h3>
+                <p id="moisture-threshold-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Historical Zone 1 &amp; Zone 2 moisture readings</p>
+              </div>
+              <!-- Timeframe Filters -->
+              <div class="inline-flex items-center rounded bg-light-surface-container p-gutter-xs border border-light-outline-variant" role="group" aria-label="Moisture history timeframe">
+                <button type="button" data-moisture-range="today" onclick="updateMoistureChart(&#39;today&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Today</span>
+                </button>
+                <button type="button" data-moisture-range="7d" onclick="updateMoistureChart(&#39;7d&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">7 Days</span>
+                </button>
+                <button type="button" data-moisture-range="30d" onclick="updateMoistureChart(&#39;30d&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">30 Days</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="relative w-full h-64">
+              <canvas id="soilMoistureChart" aria-label="Zone 1 and Zone 2 soil moisture percentage over time line chart"></canvas>
+              <div id="moisture-chart-empty" hidden class="h-full rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center justify-center text-center p-gutter-md gap-gutter-xs">
+                <i data-lucide="line-chart" class="w-6 h-6 text-light-on-surface-variant" aria-hidden="true"></i>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">No historical moisture readings yet</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recorded readings for this date range and data mode will plot here automatically.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Water Consumption Bar Chart -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Estimated Water Consumption (Litres)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estimated from pump runtime (no flow sensor installed)</p>
+              </div>
+              <div class="inline-flex items-center rounded bg-light-surface-container p-gutter-xs border border-light-outline-variant" role="group" aria-label="Water consumption timeframe">
+                <button type="button" data-water-range="today" onclick="updateWaterChart(&#39;today&#39;)" class="px-gutter-xs py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Today</span>
+                </button>
+                <button type="button" data-water-range="7d" onclick="updateWaterChart(&#39;7d&#39;)" class="px-gutter-xs py-gutter-xs rounded-sm bg-light-primary text-light-on-primary shadow-sm transition-colors">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">7D</span>
+                </button>
+                <button type="button" data-water-range="30d" onclick="updateWaterChart(&#39;30d&#39;)" class="px-gutter-xs py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">30D</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <div class="flex items-baseline gap-gutter-sm">
+                <span id="water-total-estimated" data-design-text-token="display-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+              </div>
+              <span id="water-zone-breakdown" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                Z1: 0 L • Z2: 0 L
+              </span>
+            </div>
+
+            <div class="relative w-full h-48">
+              <canvas id="waterConsumptionChart" aria-label="Daily estimated water consumption bar chart"></canvas>
+              <div id="water-chart-empty" hidden class="h-full rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center justify-center text-center p-gutter-md gap-gutter-xs">
+                <i data-lucide="bar-chart-2" class="w-6 h-6 text-light-on-surface-variant" aria-hidden="true"></i>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">No estimated consumption records</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Completed irrigation sessions for this range will appear here.</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Recent Irrigation Activity Table -->
+        <section aria-labelledby="activity-heading">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+            <header class="p-gutter-lg border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 id="activity-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recent Irrigation Activity</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Latest irrigation events recorded in the active data mode (Last 7 days)</p>
+              </div>
+              <a href="/analytics" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Full History</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-light-primary" aria-hidden="true"></i>
+              </a>
+            </header>
+
+            <div id="activity-table-wrapper" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th scope="col" class="py-gutter-sm px-gutter-lg">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Date &amp; Time</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Zone</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Crop</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Duration</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Status</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Estimated Water Used</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Irrigation Mode</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="activity-table-body" class="divide-y divide-light-outline-variant">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="activity-empty-state" hidden class="p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center">
+                <i data-lucide="droplet" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No irrigation cycles logged yet</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-prose">
+                No historical irrigation records were found for the active data mode and range.
+              </p>
+            </div>
+
+            <!-- Error State -->
+            <div id="activity-error-state" hidden class="p-gutter-lg bg-error-container text-on-error-container flex items-center gap-gutter-sm">
+              <i data-lucide="alert-circle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+              <span id="activity-error-text" data-design-text-token="body-sm" class="font-body text-body-sm">Unable to load irrigation history.</span>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/agropulse-api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+</body></html>

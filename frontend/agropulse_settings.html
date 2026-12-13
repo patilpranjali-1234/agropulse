@@ -1,0 +1,838 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGROPULSE — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest': '#14532D',
+        'fresh-green': '#22C55E',
+        'canvas-bg': '#F8FAF7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F8EE',
+        'on-success-container': '#14532D',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'info': '#006398',
+        'on-info': '#FFFFFF',
+        'info-container': '#E7F2FF',
+        'on-info-container': '#003351',
+        'light-primary': '#14532D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F4EA',
+        'light-on-primary-container': '#00210D',
+        'light-secondary': '#22C55E',
+        'light-on-secondary': '#002109',
+        'light-secondary-container': '#DCFCE7',
+        'light-on-secondary-container': '#003915',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C19',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#EFF2EB',
+        'light-on-surface-variant': '#5C5F5B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF7',
+        'light-surface-container': '#EFF2EB',
+        'light-surface-container-high': '#E1E3DD',
+        'light-outline': '#757873',
+        'light-outline-variant': '#E1E3DD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-on-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar (identical shell) -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tracking-tight">AGROPULSE</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Smart Irrigation. Smarter Agriculture.</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Dashboard sections">
+          <a href="/" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="/crops" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="leaf" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Crop Management</span>
+          </a>
+          <a href="/irrigation" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Irrigation Control</span>
+          </a>
+          <a href="/water" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="droplets" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Water Management</span>
+          </a>
+          <a href="/analytics" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics &amp; Reports</span>
+          </a>
+          <a href="/settings" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <i data-lucide="cpu" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+            <span id="sidebar-device-name" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">AGROPULSE_ESP32_01</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Blynk</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">AR</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Arjun Rao</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lead Agronomist</span>
+            </div>
+          </div>
+          <i data-lucide="chevrons-up-down" class="w-4 h-4 text-light-on-surface-variant shrink-0" aria-hidden="true"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar (identical shell) -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Settings</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <div class="relative hidden sm:flex items-center">
+            <i data-lucide="map-pin" class="w-4 h-4 text-light-primary absolute left-3 pointer-events-none" aria-hidden="true"></i>
+            <select aria-label="Select farm location" class="pl-9 pr-8 py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md focus:border-light-primary focus:ring-light-primary">
+              <option>GreenValley Farm — Plot A</option>
+              <option>North Ridge Greenhouse</option>
+              <option>East Orchard — Sector 2</option>
+            </select>
+          </div>
+
+          <div id="topbar-mode-pill" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container">
+            <span id="topbar-mode-dot" class="w-2 h-2 rounded-full bg-info" aria-hidden="true"></span>
+            <span id="topbar-mode-text" data-design-text-token="label-md" class="font-label text-label-md">Simulation Mode</span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+            </span>
+          </button>
+
+          <button type="button" aria-label="User profile menu" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:opacity-95 transition-opacity duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">AR</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main class="flex-1 w-full max-w-[1440px] mx-auto p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Global Settings Feedback Banner -->
+        <div id="settings-toast" role="status" hidden class="rounded-md px-gutter-md py-gutter-sm border flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i id="settings-toast-icon" data-lucide="check-circle-2" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span id="settings-toast-msg" data-design-text-token="label-md" class="font-label text-label-md">Settings loaded.</span>
+          </div>
+          <button type="button" onclick="this.parentElement.hidden = true" aria-label="Dismiss notification">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div id="settings-loading-indicator" hidden class="rounded-md px-gutter-md py-gutter-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">
+          Loading system settings from database...
+        </div>
+
+        <!-- 1. Page Header & Secondary Settings Navigation -->
+        <section aria-labelledby="page-header-title" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="page-header-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Settings
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Configure your farm, manage IoT devices and personalize your AGROPULSE experience.
+            </p>
+          </div>
+
+          <nav aria-label="Settings sections" class="flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface border border-light-outline-variant">
+            <a href="#farm-details" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">Farm Configuration</a>
+            <a href="#connected-devices" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Device Management</a>
+            <a href="#blynk-integration" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Blynk IoT Connection</a>
+            <a href="#sensor-management" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Sensor Configuration</a>
+            <a href="#irrigation-preferences" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Irrigation Preferences</a>
+            <a href="#alerts-notifications" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Notifications</a>
+            <a href="#account-settings" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Account Settings</a>
+          </nav>
+        </section>
+
+        <!-- 2. Farm Configuration -->
+        <section id="farm-details" aria-labelledby="farm-details-heading">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 id="farm-details-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Farm Details</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Persistent farm profile and shared reservoir capacity settings</p>
+              </div>
+              <button type="button" onclick="toggleFarmEdit()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+                <i data-lucide="pencil" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Edit Details</span>
+              </button>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <!-- Farm Overview Summary Card -->
+              <div class="lg:col-span-4 p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                    <i data-lucide="tractor" class="w-5 h-5" aria-hidden="true"></i>
+                  </div>
+                  <div class="flex flex-col">
+                    <span id="farm-summary-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Loading...</span>
+                    <span id="farm-summary-loc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">—</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Zone Crops</span>
+                    <span id="farm-summary-crop" data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary">—</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Tank Capacity</span>
+                    <span id="farm-summary-cap" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">Not configured</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editable Fields -->
+              <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="farm-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Farm Name</label>
+                  <input id="farm-name" type="text" value="" placeholder="Enter farm name" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="farm-location" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Farm Location</label>
+                  <input id="farm-location" type="text" value="" placeholder="Enter farm location" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="farm-size" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Farm Size</label>
+                  <input id="farm-size" type="text" value="" placeholder="e.g. 12 Acres" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="farm-soil" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Soil Type</label>
+                  <select id="farm-soil" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <option value="Loamy">Loamy</option>
+                    <option value="Clay Loam">Clay Loam</option>
+                    <option value="Sandy Loam">Sandy Loam</option>
+                    <option value="Silty">Silty</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Two-Zone Crop Assignments</span>
+                    <a href="/crops" class="font-label text-label-sm text-light-primary hover:underline">Manage in Crops</a>
+                  </div>
+                  <div id="farm-zone-crops-readonly" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+                    Loading zone assignments...
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="farm-capacity" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Shared Tank Capacity (Litres)</label>
+                  <input id="farm-capacity" type="number" min="1" step="any" value="" placeholder="Not configured" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex justify-end pt-gutter-sm border-t border-light-outline-variant">
+              <button id="save-farm-btn" type="button" onclick="saveFarmDetails()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 shadow-sm">
+                <i data-lucide="save" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-btn-label data-design-text-token="label-lg" class="font-label text-label-lg">Save Changes</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- 3. Device Management & 4. Blynk IoT Connection -->
+        <section aria-label="Device and Blynk IoT Configuration" class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
+
+          <!-- 3. Connected Devices (5 cols) -->
+          <article id="connected-devices" class="lg:col-span-5 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Connected Devices</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">ESP32 two-zone controller hardware status</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+                  Single ESP32 Architecture
+                </span>
+              </header>
+
+              <!-- ESP32 Device Card -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                      <i data-lucide="cpu" class="w-6 h-6" aria-hidden="true"></i>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">AGROPULSE ESP32</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Two-Zone Controller Node</span>
+                    </div>
+                  </div>
+                  <span id="esp32-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant shrink-0">
+                    <span data-status-dot class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+                    <span data-status-text data-design-text-token="label-sm" class="font-label text-label-sm">Not Verified</span>
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-gutter-sm text-light-on-surface">
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Device ID</span>
+                    <span id="esp32-device-id-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm">AGROPULSE_ESP32_01</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Network</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Wi-Fi (2.4 GHz)</span>
+                  </div>
+                  <div class="col-span-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">Last Status Check</span>
+                    <span id="esp32-last-sync" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Click Refresh Status to check</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <button id="refresh-device-btn" type="button" onclick="refreshDeviceStatus()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-btn-label data-design-text-token="label-sm" class="font-label text-label-sm">Refresh Status</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Device Status Summary -->
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Microcontroller</span>
+                  <span id="device-mc-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Not verified</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Blynk Link</span>
+                  <span id="device-wifi-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Not verified</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Two-Zone Valves</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Read-only phase</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Shared Pump</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Read-only phase</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Blynk IoT Integration (7 cols) -->
+          <article id="blynk-integration" class="lg:col-span-7 h-full bg-light-surface border-2 border-light-primary/25 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Blynk IoT Integration</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Read-only HTTPS telemetry verification using server-side Blynk credentials configured in backend environment variables.
+                  </p>
+                </div>
+                <span id="blynk-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant shrink-0">
+                  <span data-status-dot class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+                  <span data-status-text id="blynk-status-text" data-design-text-token="label-md" class="font-label text-label-md">Not Verified</span>
+                </span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="blynk-template-id" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Blynk Template ID</label>
+                  <input id="blynk-template-id" type="text" readonly value="" placeholder="Loading..." class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface-variant">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="blynk-device-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Blynk Device Name</label>
+                  <input id="blynk-device-name" type="text" readonly value="" placeholder="Loading..." class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface-variant">
+                </div>
+                <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="blynk-token-status" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Device Authentication Token Status</label>
+                  <input id="blynk-token-status" type="text" readonly value="Checking configuration..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface-variant">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Status Verification</span>
+                  <span id="blynk-last-sync" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Not checked yet</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Connection Health</span>
+                  <span id="blynk-conn-health" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Click Test Connection to verify</span>
+                </div>
+              </div>
+
+              <div class="p-gutter-sm rounded bg-light-surface-container border border-light-outline-variant flex items-start gap-gutter-xs">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-light-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Authentication tokens and server credentials are stored exclusively in backend environment variables (<code>backend/.env</code>) and are never sent to the browser.
+                </span>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="test-blynk-btn" type="button" onclick="testBlynkConnection()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:opacity-95 shadow-sm">
+                  <i data-lucide="activity" class="w-4 h-4" aria-hidden="true"></i>
+                  <span id="test-blynk-label" data-btn-label data-design-text-token="label-md" class="font-label text-label-md">Test Connection</span>
+                </button>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Read-only verification • No hardware write commands active
+              </span>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- 5. Sensor Configuration (Sensor Management) -->
+        <section id="sensor-management" aria-labelledby="sensor-mgmt-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 id="sensor-mgmt-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sensor Configuration</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Two-zone ESP32 sensor inventory. Physical GPIO assignments and Zone 2 / valve Virtual Pins remain pending hardware confirmation.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-warning bg-warning-container text-on-warning-container">
+              <i data-lucide="wrench" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pending Hardware Confirmation</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-gutter-lg">
+            <!-- Zone 1 Soil Sensor -->
+            <article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                    <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Blynk Pin: V0</span>
+                </div>
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Zone 1 Soil Moisture Sensor</h4>
+                <div class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Hardware: Capacitive Soil Moisture Sensor 1</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">ESP32 GPIO: Pending hardware confirmation</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Valve 1 Pin: Pending confirmation</span>
+              </footer>
+            </article>
+
+            <!-- Zone 2 Soil Sensor -->
+            <article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                    <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pin Pending</span>
+                </div>
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Zone 2 Soil Moisture Sensor</h4>
+                <div class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Hardware: Capacitive Soil Moisture Sensor 2</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">ESP32 GPIO &amp; Virtual Pin: Pending hardware confirmation</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Valve 2 Pin: Pending confirmation</span>
+              </footer>
+            </article>
+
+            <!-- Shared Tank Level & Rain Sensors -->
+            <article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                    <i data-lucide="droplets" class="w-5 h-5" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Blynk Pins: V2, V3</span>
+                </div>
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Shared Tank Level &amp; Rain Sensors</h4>
+                <div class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Measures: Shared Reservoir Level (%) &amp; Rain Status</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">ESP32 GPIO: Pending hardware confirmation</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">No flow sensor in hardware spec</span>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. Irrigation Preferences & 7. Notification Settings -->
+        <section aria-label="Irrigation Preferences and Notification Settings" class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
+
+          <!-- 6. Irrigation System Preferences (6 cols) -->
+          <article id="irrigation-preferences" class="lg:col-span-6 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">System &amp; Irrigation Preferences</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Configure global Data Source Mode (Simulation vs Live), Irrigation Mode, and protection rules. Per-zone moisture thresholds are configured in <a href="/crops" class="text-light-primary hover:underline">Crop Management</a>.
+                </p>
+              </header>
+
+              <!-- Data Source Mode Selector -->
+              <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Telemetry Data Mode</span>
+                  <div class="inline-flex items-center gap-gutter-xs" role="group" aria-label="Select data source mode">
+                    <button id="mode-btn-simulation" type="button" onclick="setDataMode('simulation')" aria-pressed="true" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors">
+                      Simulation Mode
+                    </button>
+                    <button id="mode-btn-live" type="button" onclick="setDataMode('live')" aria-pressed="false" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors">
+                      Live Mode
+                    </button>
+                  </div>
+                </div>
+                <p id="data-mode-explanation" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Active Source: Simulation Mode — dashboard telemetry reads exclusively from the local SQLite simulation state.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="pref-data-mode" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Data Mode</label>
+                  <select id="pref-data-mode" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md">
+                    <option value="simulation">Simulation</option>
+                    <option value="live">Live (Blynk ESP32)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="pref-mode" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Global Irrigation Mode</label>
+                  <select id="pref-mode" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md">
+                    <option value="automatic">Automatic</option>
+                    <option value="manual">Manual</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="pref-low-tank-threshold" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Low Tank Threshold (%)</label>
+                  <input id="pref-low-tank-threshold" type="number" min="0" max="100" step="1" value="15" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md tabular-nums">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Rain Detection Protection</span>
+                  <input id="pref-rain-protection" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                </label>
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Low Water Tank Protection</span>
+                  <input id="pref-low-tank-protection" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                </label>
+              </div>
+
+              <div class="text-light-on-surface-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Last Updated (UTC)</span>
+                <span id="settings-last-updated" data-design-text-token="mono-sm" class="font-mono text-mono-sm">—</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex justify-end">
+              <button id="save-preferences-btn" type="button" onclick="saveIrrigationPreferences()" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 shadow-sm">
+                <span data-btn-label data-design-text-token="label-lg" class="font-label text-label-lg">Save System Preferences</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 7. Alerts and Notifications (6 cols) -->
+          <article id="alerts-notifications" class="lg:col-span-6 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Alerts and Notifications</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Choose which sensor and pump events trigger alerts</p>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Low Soil Moisture</span>
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                </label>
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Irrigation Started</span>
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                </label>
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Irrigation Completed</span>
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                </label>
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Low Water Tank</span>
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                </label>
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Rain Detection</span>
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                </label>
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">ESP32 Disconnection</span>
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                </label>
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Sensor Failure</span>
+                  <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                </label>
+                <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Unusual Water Usage</span>
+                  <input type="checkbox" class="rounded border-light-outline-variant text-light-primary">
+                </label>
+              </div>
+
+              <div class="p-gutter-sm rounded bg-light-surface-container border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Channels:</span>
+                <div class="flex items-center gap-gutter-md">
+                  <label class="inline-flex items-center gap-gutter-xs">
+                    <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">In-App</span>
+                  </label>
+                  <label class="inline-flex items-center gap-gutter-xs">
+                    <input type="checkbox" class="rounded border-light-outline-variant text-light-primary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Email (Future)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Preview only — backend notification rules pending</span>
+              <button type="button" onclick="showPendingFeatureNotice(&#39;Notification Preferences&#39;)" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Preview Only</span>
+              </button>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- 8. Account Settings & 9. System Information -->
+        <section aria-label="Account Settings and System Information" class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
+
+          <!-- 8. Account Settings (7 cols) -->
+          <article id="account-settings" class="lg:col-span-7 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Account Settings</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Profile layout preview (account persistence pending future auth module)</span>
+              </div>
+              <button type="button" onclick="showPendingFeatureNotice(&#39;Account Sign Out&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Sign Out</span>
+              </button>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-gutter-md p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md">AR</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Arjun Rao</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">arjun.rao@agropulse.io • Lead Agronomist</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="acc-name" data-design-text-token="label-md" class="font-label text-label-md">Full Name</label>
+                <input id="acc-name" type="text" value="Arjun Rao" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="acc-email" data-design-text-token="label-md" class="font-label text-label-md">Email Address</label>
+                <input id="acc-email" type="email" value="arjun.rao@agropulse.io" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="acc-theme" data-design-text-token="label-md" class="font-label text-label-md">Theme Preference</label>
+                <select id="acc-theme" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md">
+                  <option selected>Light — Precision AgTech</option>
+                  <option>System Default</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button type="button" onclick="showPendingFeatureNotice(&#39;Account Password Change&#39;)" class="w-full px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Password (Preview)</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. System Information (5 cols) -->
+          <article class="lg:col-span-5 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">System Information</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Platform architecture &amp; version metadata</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Application Name</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">AGROPULSE</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Application Version</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">1.0.0</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Microcontroller</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">ESP32</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">IoT Platform</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Blynk IoT</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Frontend Stack</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">HTML, CSS &amp; JS</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Data Visualization</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Chart.js</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Disconnect Confirmation Modal -->
+  <div id="disconnect-modal" role="dialog" aria-modal="true" aria-labelledby="disconnect-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/50">
+    <div class="w-full max-w-md bg-light-surface border border-light-outline-variant rounded-md shadow-lg overflow-hidden">
+      <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+        <h3 id="disconnect-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Disconnect Blynk Device?</h3>
+        <button type="button" onclick="closeDisconnectConfirm()" aria-label="Close dialog"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+      </header>
+      <div class="p-gutter-lg">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          Disconnecting AGROPULSE_ESP32_01 from Blynk Cloud will pause remote telemetry updates and pump commands until reconnected.
+        </p>
+      </div>
+      <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closeDisconnectConfirm()" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="button" onclick="confirmDisconnect()" class="px-gutter-md py-gutter-sm rounded bg-error text-on-error">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Disconnect</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/agropulse-api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+</body></html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGROPULSE — Water Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest': '#14532D',
+        'fresh-green': '#22C55E',
+        'canvas-bg': '#F8FAF7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F8EE',
+        'on-success-container': '#14532D',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'info': '#006398',
+        'on-info': '#FFFFFF',
+        'info-container': '#E7F2FF',
+        'on-info-container': '#003351',
+        'light-primary': '#14532D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F4EA',
+        'light-on-primary-container': '#00210D',
+        'light-secondary': '#22C55E',
+        'light-on-secondary': '#002109',
+        'light-secondary-container': '#DCFCE7',
+        'light-on-secondary-container': '#003915',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C19',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#EFF2EB',
+        'light-on-surface-variant': '#5C5F5B',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAF7',
+        'light-surface-container': '#EFF2EB',
+        'light-surface-container-high': '#E1E3DD',
+        'light-outline': '#757873',
+        'light-outline-variant': '#E1E3DD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-on-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar (identical shell) -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tracking-tight">AGROPULSE</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Smart Irrigation. Smarter Agriculture.</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Dashboard sections">
+          <a href="/" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="/crops" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="leaf" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Crop Management</span>
+          </a>
+          <a href="/irrigation" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Irrigation Control</span>
+          </a>
+          <a href="/water" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change">
+            <i data-lucide="droplets" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Water Management</span>
+          </a>
+          <a href="/analytics" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics &amp; Reports</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <i data-lucide="cpu" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+            <span id="sidebar-device-name" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">AGROPULSE_ESP32_01</span>
+          </div>
+          <span id="sidebar-device-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Simulated</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">AR</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Arjun Rao</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lead Agronomist</span>
+            </div>
+          </div>
+          <i data-lucide="chevrons-up-down" class="w-4 h-4 text-light-on-surface-variant shrink-0" aria-hidden="true"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar (identical shell) -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Water Management</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface">
+            <i data-lucide="map-pin" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+            <span id="farm-header-name" data-design-text-token="label-md" class="font-label text-label-md">AGROPULSE Farm</span>
+          </div>
+
+          <div id="topbar-mode-pill" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container">
+            <span data-badge-dot class="w-2 h-2 rounded-full bg-info" aria-hidden="true"></span>
+            <span data-badge-text data-design-text-token="label-md" class="font-label text-label-md">Simulation Mode</span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+            </span>
+          </button>
+
+          <button type="button" aria-label="User profile menu" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:opacity-95 transition-opacity duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">AR</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main class="flex-1 w-full max-w-[1440px] mx-auto p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Alert / Stale Notice Banner -->
+        <div id="water-alert-banner" role="alert" hidden class="rounded-md px-gutter-md py-gutter-sm border flex items-center justify-between gap-gutter-md bg-warning-container border-warning text-on-warning-container">
+          <div class="flex items-center gap-gutter-sm">
+            <i id="water-alert-banner-icon" data-lucide="alert-triangle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span id="water-alert-banner-msg" data-design-text-token="label-md" class="font-label text-label-md">Notice</span>
+          </div>
+          <button type="button" onclick="this.parentElement.hidden = true" aria-label="Dismiss notice">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- 1. Page Header -->
+        <section aria-labelledby="page-header-title" class="flex flex-col xl:flex-row xl:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="page-header-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Water Management
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Monitor shared reservoir availability and track two-zone estimated water consumption.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div id="header-water-status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">
+              <span data-badge-dot class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+              <span data-badge-text data-design-text-token="label-md" class="font-label text-label-md">Water Status: —</span>
+            </div>
+
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface border border-light-outline-variant">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-light-on-surface-variant" aria-hidden="true"></i>
+              <span id="header-updated-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">Loading...</span>
+            </div>
+
+            <div class="relative flex items-center">
+              <i data-lucide="calendar" class="w-4 h-4 text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true"></i>
+              <select id="header-range-select" aria-label="Select date range" onchange="updateUsageChart(this.value)" class="pl-9 pr-8 py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md focus:border-light-primary focus:ring-light-primary">
+                <option value="today">Today</option>
+                <option value="7d" selected>Last 7 Days</option>
+                <option value="30d">Last 30 Days</option>
+                <option value="all">All Recorded Data</option>
+              </select>
+            </div>
+
+            <button id="water-refresh-btn" type="button" onclick="refreshWaterDashboard()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low shadow-sm">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-light-primary" aria-hidden="true"></i>
+              <span data-btn-label data-design-text-token="label-md" class="font-label text-label-md">Refresh</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Water Tank Monitoring (Main Visual Highlight) -->
+        <section aria-labelledby="tank-overview-heading">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border-2 border-light-primary/25 rounded-md p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 id="tank-overview-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                  Shared Water Tank Overview
+                </h3>
+                <p id="tank-overview-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Loading shared reservoir telemetry and capacity settings...
+                </p>
+              </div>
+              <a href="/settings#farm-details" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm">
+                <i data-lucide="settings" class="w-3.5 h-3.5 text-light-primary" aria-hidden="true"></i>
+                <span>Configure Capacity</span>
+              </a>
+            </header>
+
+            <!-- Tank Visual + Metrics Split -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <!-- Vertical Water Tank Illustration -->
+              <div class="lg:col-span-4 flex items-center justify-center p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <div class="flex items-end gap-gutter-md">
+                  <!-- Vertical Scale Ticks -->
+                  <div class="h-56 flex flex-col justify-between items-end py-gutter-xs text-light-on-surface-variant">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">100%</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">75%</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">50%</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">25%</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">0%</span>
+                  </div>
+
+                  <!-- Tank Cylinder -->
+                  <div class="relative w-36 h-56 rounded-lg border-2 border-light-outline bg-light-surface overflow-hidden flex flex-col justify-end shadow-inner">
+                    <div class="absolute top-0 inset-x-0 h-2 bg-light-surface-container border-b border-light-outline-variant z-10"></div>
+                    <!-- Indeterminate Unavailable State (shown when level_pct is null) -->
+                    <div id="tank-graphic-unavailable" hidden class="absolute inset-0 flex flex-col items-center justify-center p-gutter-sm text-center bg-light-surface-container-low">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Sensor Unavailable</span>
+                    </div>
+                    <!-- Water fill column -->
+                    <div id="tank-water-fill" class="w-full bg-fresh-green/85 border-t-2 border-light-primary transition-all duration-surface-enter flex items-center justify-center" style="height: 0%;">
+                      <span id="tank-fill-label" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-secondary tabular-nums"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tank Telemetry Grid -->
+              <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+                  <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Current Tank Level</span>
+                    <span id="tank-pct-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+                  </div>
+
+                  <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estimated Available Water</span>
+                    <span id="tank-avail-val" data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">—</span>
+                  </div>
+
+                  <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total Capacity</span>
+                    <span id="tank-cap-val" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">—</span>
+                  </div>
+
+                  <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Water Status</span>
+                    <span id="tank-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant self-start">
+                      <span data-badge-text data-design-text-token="label-md" class="font-label text-label-md">—</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Linear Progress Bar + Remaining Water Estimate -->
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Reservoir Fill Level</span>
+                    <span id="tank-remaining-est" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                      Checking configured tank capacity...
+                    </span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+                    <div id="tank-linear-bar" class="h-full bg-fresh-green rounded-full transition-all duration-surface-enter" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <i data-lucide="info" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">
+                    Available litres are estimated strictly when both tank capacity and water-level sensor readings exist. No water flow sensor is installed.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3. Water Consumption Overview (3 Stat Cards) -->
+        <section aria-label="Water Consumption Overview" class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-gutter-lg">
+          <article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Estimated Water Used Today</span>
+                <p id="stat-today-val" data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">—</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <i data-lucide="droplet" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant">
+              <span id="stat-today-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Loading today's records...</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Last 7 Days Consumption (Est.)</span>
+                <p id="stat-weekly-val" data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">—</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                <i data-lucide="waves" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant">
+              <span id="stat-weekly-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Loading 7d / 30d totals...</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Average Daily Consumption (Est.)</span>
+                <p id="stat-avg-daily-val" data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">—</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+                <i data-lucide="gauge" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant">
+              <span id="stat-avg-daily-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Checking historical estimates...</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. Water Consumption Analytics (Water Usage Trends + Crop Comparison) -->
+        <section aria-labelledby="usage-trends-heading" class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
+          <!-- Main Bar Chart -->
+          <article class="lg:col-span-8 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 id="usage-trends-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Estimated Water Consumption Trends</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recorded daily Zone 1 &amp; Zone 2 estimates in Litres (UTC dates with actual sessions only)</p>
+              </div>
+              <div class="inline-flex flex-wrap items-center rounded bg-light-surface-container p-gutter-xs border border-light-outline-variant" role="group" aria-label="Water usage timeframe">
+                <button type="button" data-usage-range="today" onclick="updateUsageChart(&#39;today&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Today</span>
+                </button>
+                <button type="button" data-usage-range="7d" onclick="updateUsageChart(&#39;7d&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary shadow-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">7 Days</span>
+                </button>
+                <button type="button" data-usage-range="30d" onclick="updateUsageChart(&#39;30d&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">30 Days</span>
+                </button>
+                <button type="button" data-usage-range="all" onclick="updateUsageChart(&#39;all&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">All</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="relative w-full h-64">
+              <canvas id="waterTrendsChart" aria-label="Daily estimated water consumption bar chart"></canvas>
+              <div id="water-trends-empty" hidden class="h-full rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center justify-center text-center p-gutter-md gap-gutter-xs">
+                <i data-lucide="bar-chart-2" class="w-6 h-6 text-light-on-surface-variant" aria-hidden="true"></i>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">No estimated consumption records</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Completed irrigation events for this date range and data mode will plot here.</span>
+              </div>
+            </div>
+
+            <footer class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Highest Consumption Day</span>
+                <span id="stat-highest-day" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lowest Consumption Day</span>
+                <span id="stat-lowest-day" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Combined Selected Period (Est.)</span>
+                <span id="stat-total-period" data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary tabular-nums">—</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Crop Water Comparison -->
+          <article class="lg:col-span-4 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Estimated Consumption by Crop</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recorded crop &amp; zone totals (estimated Litres)</p>
+            </header>
+
+            <div class="relative w-full h-56">
+              <canvas id="cropWaterChart" aria-label="Estimated water consumption across crops"></canvas>
+              <div id="crop-water-empty" hidden class="h-full rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center justify-center text-center p-gutter-md gap-gutter-xs">
+                <i data-lucide="sprout" class="w-6 h-6 text-light-on-surface-variant" aria-hidden="true"></i>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">No crop consumption records yet</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Historical crop totals appear once irrigation sessions are recorded.</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Estimated from recorded irrigation events (flow sensor not installed).
+              </span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- 5. Sensor Availability & 8. Water Management Alerts -->
+        <section aria-label="Sensor Health and Water Alerts" class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
+          <!-- Water & Irrigation Sensor Availability Card -->
+          <article class="lg:col-span-5 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Water Sensor Monitoring</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Backend sensor availability &amp; flow meter status</p>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shared Water Level Sensor</span>
+                <span id="sensor-avail-tank" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">—</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Zone 1 Soil Moisture Sensor</span>
+                <span id="sensor-avail-z1" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">—</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Zone 2 Soil Moisture Sensor</span>
+                <span id="sensor-avail-z2" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">—</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shared Rain Detection Sensor</span>
+                <span id="sensor-avail-rain" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">—</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Water Flow Sensor</span>
+                <span id="sensor-avail-flow" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Not Installed – Consumption is Estimated.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Water Management Alerts Panel -->
+          <article class="lg:col-span-7 h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Water Management Alerts</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Live alerts derived from backend tank telemetry, rain detection, and sensor health</p>
+              </div>
+            </header>
+
+            <div id="water-alerts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-body-sm">
+                Checking active tank and sensor conditions...
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 7. Zone-Wise Estimated Consumption Breakdown -->
+        <section aria-labelledby="zone-consumption-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 id="zone-consumption-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Zone-Wise Estimated Water Consumption</h3>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estimated totals from completed zone events (flow sensor not installed)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-lg">
+            <article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Zone 1</span>
+                <i data-lucide="sprout" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+              </div>
+              <span id="zone1-assigned-crop" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Assigned Crop: —</span>
+              <p id="zone1-est-litres" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</p>
+              <p id="zone1-session-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">—</p>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Zone 2</span>
+                <i data-lucide="sprout" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+              </div>
+              <span id="zone2-assigned-crop" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Assigned Crop: —</span>
+              <p id="zone2-est-litres" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</p>
+              <p id="zone2-session-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">—</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. Water Usage History Table -->
+        <section aria-labelledby="usage-history-heading">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+            <header class="p-gutter-lg border-b border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 id="usage-history-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Water Usage History</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estimated water consumption per irrigation cycle (CSV export uses active filters)</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="relative flex items-center">
+                  <i data-lucide="search" class="w-4 h-4 text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true"></i>
+                  <input id="history-search" type="search" placeholder="Search displayed rows..." oninput="filterHistoryTable()" class="pl-9 pr-3 py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-sm focus:border-light-primary focus:ring-light-primary">
+                </div>
+
+                <select id="history-zone-filter" aria-label="Filter by zone" onchange="applyHistoryFilters()" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="all">All Zones</option>
+                  <option value="1">Zone 1</option>
+                  <option value="2">Zone 2</option>
+                </select>
+
+                <select id="history-crop-filter" aria-label="Filter by crop" onchange="applyHistoryFilters()" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="">All Crops</option>
+                </select>
+
+                <select id="history-data-mode-filter" aria-label="Filter by data source mode" onchange="applyHistoryFilters()" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="active">Active Mode</option>
+                  <option value="simulation">Simulation Only</option>
+                  <option value="live">Live Only</option>
+                  <option value="all">Both (Separated)</option>
+                </select>
+
+                <button id="export-csv-btn" type="button" onclick="exportWaterCsvReport()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:opacity-95 shadow-sm">
+                  <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-btn-label data-design-text-token="label-md" class="font-label text-label-md">Export CSV Report</span>
+                </button>
+              </div>
+            </header>
+
+            <div id="export-toast" hidden role="status" class="px-gutter-lg py-gutter-sm bg-success-container text-on-success-container border-b border-fresh-green/30 flex items-center justify-between">
+              <span id="export-toast-msg" data-design-text-token="label-md" class="font-label text-label-md">Export ready.</span>
+              <button type="button" onclick="this.parentElement.hidden = true" aria-label="Dismiss export notification"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
+            </div>
+
+            <div id="history-table-wrapper" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th scope="col" class="py-gutter-sm px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Date &amp; Time</span></th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Zone</span></th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Crop</span></th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Duration</span></th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Estimated Water Consumed</span></th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Irrigation Mode</span></th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Data Mode</span></th>
+                    <th scope="col" class="py-gutter-sm px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Status</span></th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody" class="divide-y divide-light-outline-variant">
+                </tbody>
+              </table>
+            </div>
+
+            <div id="history-empty-state" hidden class="p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center">
+                <i data-lucide="droplet" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No water usage records found</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-prose">
+                No completed or logged irrigation sessions match the selected range, zone, crop, or data mode filters.
+              </p>
+            </div>
+
+            <div id="history-error-state" hidden class="p-gutter-lg bg-error-container text-on-error-container flex items-center gap-gutter-sm">
+              <i data-lucide="alert-circle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+              <span id="history-error-text" data-design-text-token="body-sm" class="font-body text-body-sm">Unable to load water usage records.</span>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm bg-light-surface-container-low">
+              <span id="history-page-info" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Page 1</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="history-prev-btn" type="button" onclick="changeHistoryPage(-1)" disabled class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface disabled:opacity-50 font-label text-label-sm">Previous</button>
+                <button id="history-next-btn" type="button" onclick="changeHistoryPage(1)" disabled class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface disabled:opacity-50 font-label text-label-sm">Next</button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/agropulse-api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/water-management.js') }}"></script>
+</body></html>
